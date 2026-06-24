@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- css file link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="profile.css">
+
+    <!-- js file link -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title>profile</title>
+
+    <style>
+        @media print{
+        .no-print{
+            display: none;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar no-print navbar-expand-md fixed-top navbar-light bg-light">
+        <div class="container-fluid">
+            <img src="Blue Black Modern Simple Design Hotel and Resort Logo - Logos.png" width="60px" class="rounded-circle" alt="logo">
+
+            <a class="navbar-brand mx-4  fw-bold text-white" href="#">Hotel
+                Management</a>
+            <button class="navbar-toggler " type="button" data-bs-toggle="collapse" data-bs-target="#myMenu">
+                <span class="navbar-toggler-icon "></span>
+            </button>
+            <div class="collapse navbar-collapse " id="myMenu">
+                <ul class="navbar-nav w-100 justify-content-end ">
+
+                    <div class="input-group mx-5  w-50">
+
+                        <input type="search" class="form-control search-input "
+                            placeholder="Search By Name, Email, Room No....">
+                        <span class="input-group-text text-white fw-bold action-btn btn">
+                            search</span>
+
+                    </div>
+                    <button class="btn action-btn text-white fw-bold px-4 logout-btn">
+                        Logout </button>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <br><br><br>
+    <div class="container-fluid mt-5">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- nav tab  -->
+                <ul class="nav no-print nav-tabs">
+                    <li class="nav-item">
+                        <a href="#booking" class="nav-link active  tab-btn  " data-bs-toggle="tab"> Booking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#inhouse" class="nav-link tab-btn " data-bs-toggle="tab"> In House</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#archive" class="nav-link  tab-btn  " data-bs-toggle="tab"> Archive </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#cashier" class="nav-link cashier-tab " data-bs-toggle="tab"> Cashier</a>
+                    </li>
+
+                </ul>
+                <!-- nav panes -->
+
+                <div class="tab-content">
+                    <div class="tab-pane search-pane active  container-fluid mt-3" id="booking">
+                        <div class="row my-5 no-print ">
+                            <div class="col-md-4">
+                                <button data-bs-toggle="modal" data-bs-target="#registration-modal"
+                                    class="btn action-btn b-register px-4 text-white text-center fw-bold">
+                                    Register<button>
+
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn print-btn  action-btn px-4 text-white text-center fw-bold">Print</button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn action-btn total-btn px-4 text-white text-center fw-bold">Total
+                                    booking</button>
+
+                            </div>
+
+                        </div>
+                        <div>
+                            <h1>All Booking Date</h1>
+                            <table class="table table-responsive table-striped text-center">
+                                <thead>
+                                    <tr>
+                                        <th class="no-print">Sr.</th>
+                                        <th class="text-nowrap">Location</th>
+                                        <th class="text-nowrap">Room No</th>
+                                        <th class="text-nowrap">Full Name</th>
+                                        <th class="text-nowrap">Checkin</th>
+                                        <th class="text-nowrap">Checkout</th>
+                                        <th class="text-nowrap">Total Peple</th>
+                                        <th class="text-nowrap">Mobile</th>
+                                        <th  class="text-nowrap">Price</th>
+                                        <th class="text-nowrap">Notice</th>
+                                        <th class="no-print">Registerd At</th>
+                                        <th class="no-print">Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody class="booking-list">
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Mumbai</td>
+                                        <td>101</td>
+                                        <td>John Doe</td>
+                                        <td>2023-10-01</td>
+                                        <td>2023-10-05</td>
+                                        <td>2</td>
+                                        <td>7054788961</td>
+                                        <td>3000 &#x20B9</td>
+                                        <td>None</td>
+                                        <td>2023-09-30</td>
+                                        <td>
+                                            <button class="btn p-1 px-2 btn-primary">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button class="btn p-1 px-2 text-white btn-info">
+                                                <i class="fa fa-check"></i>
+                                            </button>
+                                            <button class="btn p-1 px-2 btn-danger">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row show-booking-rooms py-5">
+                            <div class=" card text-center px-0 col-md-2">
+                              <div class="card-header bg-danger text-white fw-bold">
+                                15
+                              </div>
+                              <div class="card-body bg-success text-white fw-bold">
+                                <p>12-0-2000</p>
+                                <p>To</p>
+                                <p>12-0-2000</p>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane search-pane container-fluid mt-3" id="inhouse">
+                        <div class="row no-print my-5 ">
+                            <div class="col-md-4 one-dot">
+                                <button data-bs-toggle="modal" data-bs-target="#inhouse-modal"
+                                    class="btn action-btn inhouse-register px-4 text-white text-center fw-bold">
+                                    Register<button>
+
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn print-btn  action-btn px-4 text-white text-center fw-bold">Print</button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn total-btn action-btn px-4 text-white text-center fw-bold">Total
+                                    In House</button>
+
+                            </div>
+
+                        </div>
+                        <div>
+                            <h1>All In House Date</h1>
+                            <table class="table table-responsive table-striped text-center">
+                                <thead>
+                                    <tr>
+                                        <th class="no-print">Sr.</th>
+                                        <th class="text-nowrap">Location</th>
+                                        <th class="text-nowrap">Room No</th>
+                                        <th class="text-nowrap">Full Name</th>
+                                        <th class="text-nowrap">Checkin</th>
+                                        <th class="text-nowrap">Checkout</th>
+                                        <th class="text-nowrap">Total Peple</th>
+                                        <th class="text-nowrap">Mobile</th>
+                                        <th class="text-nowrap">Price</th>
+                                        <th>Notice</th>
+                                        <th class="no-print">Registerd
+                                            At</th>
+                                        <th class="no-print">Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody class="inhouse-list">
+
+                                </tbody>
+                            </table>
+                        </div>
+                         <div class="row show-inhouse-rooms py-5">
+                            <div class=" card text-center px-0 col-md-2">
+                              <div class="card-header bg-danger text-white fw-bold">
+                                15
+                              </div>
+                              <div class="card-body ">
+                               <img src="dummy.jpg" class="w-100">
+                              </div>
+                              <div class="card-footer">
+                                <button class="action-btn text-white btn">In</button>
+                                <button class="action-btn text-white btn">Out</button>
+                              </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="tab-pane search-pane container-fluid mt-3" id="archive">
+                        <div class="row no-print my-5 ">
+                            <!-- <div class="col-md-4 one-dot">
+                                <button data-bs-toggle="modal" data-bs-target="#inhouse-modal"
+                                    class="btn action-btn inhouse-register px-4 text-white text-center fw-bold"> Register<button>
+                                    
+                            </div> -->
+                            <div class="col-md-6">
+                                <button class="btn print-btn  action-btn px-4 text-white text-center fw-bold">Print</button>
+                                <button class="btn action-btn total-btn px-4 text-white text-center fw-bold">Total
+                                    Archive</button>
+                            </div>
+                            <!-- <div class="col-md-6">
+                               
+
+                            </div> -->
+
+                        </div>
+                        <div>
+                            <h1>All Archive Data</h1>
+                            <table class="table table-striped text-center">
+                                <thead>
+                                    <tr>
+                                        <th class="no-print">Sr.</th>
+                                        <th class="text-nowrap">Location</th>
+                                        <th class="text-nowrap">Room No</th>
+                                        <th class="text-nowrap">Full Name</th>
+                                        <th class="text-nowrap">Checkin</th>
+                                        <th class="text-nowrap">Checkout</th>
+                                        <th class="text-nowrap">Total Peple</th>
+                                        <th class="text-nowrap">Mobile</th>
+                                        <th class="text-nowrap">Price</th>
+                                        <th class="text-nowrap">Notice</th>
+                                        <th class="no-print">Registerd
+                                            At</th>
+                                        <th class="no-print">Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody class="archive-list">
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <div class="tab-pane cashier-tab-pane  container-fluid mt-3" id="cashier">
+                       
+                        <div>
+                            <h1>All cashier Data</h1>
+                            <table class="table table-striped text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Sr.</th>
+                                        <th>Room No</th>
+                                        <th>Cashier</th>
+                                        <th>Date Time</th>
+                                        <th>Amount</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody class="cashier-list">
+
+                                </tbody>
+                            </table>
+                            <div class="d-flex mt-5 align-items-center justify-content-between">
+                                <h1> Total : </h1>
+                                <h1 class="total" style="margin-right: 40px;">6000</h1>
+                            </div>
+                        </div>
+                        <div class="row my-5 no-print ">
+
+                            <div class="col-md-3 ">
+                                <button data-bs-toggle="modal" data-bs-target="#cashier-modal"
+                                    class="btn cash-btn action-btn px-4 text-white text-center fw-bold">Add
+                                    Cash</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button
+                                    class="btn close-cashier-btn action-btn px-4 text-white text-center fw-bold">Close
+                                    Cashier</button>
+                            </div>
+
+                            <div class="col-md-3">
+                                <button 
+                                 data-bs-toggle="modal" 
+                                data-bs-target="#cashier-arch-modal"
+                                onclick="showCashierArchFun()"
+                                 class="btn action-btn px-4 text-white text-center fw-bold">Archive Cashier
+                                </button>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn print-btn action-btn px-4 text-white text-center fw-bold">Print
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- start registration coding -->
+
+    <div class="modal animate__animated animate__zoomIn" id="registration-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg"> ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Register
+                        Form</h5>
+                    <button type="button" class="btn-close   " data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form class="booking-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input required name="fullname" type="text" placeholder="Fullname"
+                                    class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input required name="location" type="text" placeholder="Location"
+                                    class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input name="roomNo" type="number" placeholder="Room No" class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input name="totalPeople" type="text" placeholder="Total people"
+                                    class="mb-3 form-control ">
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="CheckinDate ">Checkin
+                                    date </label>
+                                <input required name="CheckinDate" type="date" class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="CheckoutDate ">Checkout
+                                    date </label>
+
+                                <input required name="CheckoutDate" type="date" class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input required name="price" type="number" placeholder="Price "
+                                    class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input required name="mobile" type="number" placeholder="Mobile no"
+                                    class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <textarea name="notice" class="form-control" placeholder="Notice"></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <button type="submit" class="btn fw-bold action-btn text-white">Register</button>
+                            <button type="button" class="btn d-none fw-bold bg-danger mt-1 text-white">Update</button>
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- start the inhouse modal  -->
+
+    <div class="modal animate__animated animate__zoomIn" id="inhouse-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg"> ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">IN House
+                        Form</h5>
+                    <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form class="inhouse-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input required name="fullname" type="text" placeholder="Fullname"
+                                    class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input required name="location" type="text" placeholder="Location"
+                                    class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input name="roomNo" type="number" placeholder="Room No" class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input name="totalPeople" type="text" placeholder="Total people"
+                                    class="mb-3 form-control ">
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="CheckinDate ">Checkin
+                                    date </label>
+                                <input required name="CheckinDate" type="date" class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="CheckoutDate ">Checkout
+                                    date </label>
+
+                                <input required name="CheckoutDate" type="date" class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input required name="price" type="number" placeholder="Price "
+                                    class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input required name="mobile" type="number" placeholder="Mobile no"
+                                    class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <textarea name="notice" class="form-control" placeholder="Notice"></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <button type="submit" class="btn fw-bold action-btn text-white">Register</button>
+                            <button type="button" class="btn d-none fw-bold bg-danger mt-1 text-white">Update</button>
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- archiv form modal   -->
+
+    <div class="modal animate__animated animate__zoomIn" id="cashier-arch-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Archive Cashier</h5>
+                    <button class="btn action-btn mx-5  arch-print-btn mb-1 text-white"> Print </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="table-responsive p-4">
+                            <!-- <h1>All cashier Data</h1> -->
+                            <table class="table table-striped text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Sr.</th>
+                                        <th>Cashier</th>
+                                        <th>Date Time</th>
+                                        <th>Amount</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody class="cashier-arch-list">
+
+                                </tbody>
+                            </table>
+                            <div class="d-flex mt-5 align-items-center justify-content-between">
+                                <h1> Total : </h1>
+                                <h1 class=" arch-total" style="margin-right: 40px;"></h1>
+                            </div>
+                        </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- cashier modal form   -->
+     
+     <div class="modal animate__animated animate__zoomIn" id="cashier-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cashier form</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form class="cashier-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input required name="amount" type="text" placeholder="amount"
+                                    class="mb-3 form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input required name="roomNo" type="number" placeholder="roomNo"
+                                    class="mb-3 form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input name="cashierName" type="text" readonly value="Gyan" class="mb-3 form-control">
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <button type="submit" class="btn fw-bold action-btn text-white">add cash</button>
+
+                            </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+  
+
+
+    <script src="profile.js"></script>
+</body>
+
+</html>
